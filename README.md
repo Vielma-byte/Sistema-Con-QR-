@@ -1,16 +1,95 @@
-# React + Vite
+# 🏫 AsistQR - Sistema de Control de Asistencia con QR
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+¡Bienvenido a **AsistQR**! Este es un sistema web full-stack diseñado para modernizar el control de acceso y asistencia de alumnos mediante el uso de códigos QR dinámicos. Es ideal para instituciones educativas que buscan una solución rápida, segura y fácil de administrar.
 
-Currently, two official plugins are available:
+🔗 **Demo en vivo:** [https://sistema-qr-eduaccess.web.app](https://sistema-qr-eduaccess.web.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🚀 Características Principales
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **🔍 Escaneo en Tiempo Real:** Utiliza la cámara de cualquier dispositivo para escanear QRs con feedback visual y auditivo instantáneo.
+- **👥 Gestión de Alumnos (CRUD):** Registro, edición y eliminación de alumnos con generación automática de QRs únicos.
+- **📜 Historial de Movimientos:** Registro detallado de entradas y salidas sincronizado en tiempo real.
+- **📊 Reportes:** Exportación de logs a formato CSV compatible con Excel para un análisis posterior.
+- **📱 Responsivo:** Interfaz optimizada para computadoras, tablets y teléfonos móviles.
+- **🛡️ Seguridad:** Credenciales protegidas mediante variables de entorno y reglas de seguridad de Firestore.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Tecnologías Utilizadas
+
+- **Frontend:** [React](https://reactjs.org/) + [Vite](https://vitejs.dev/)
+- **Estilos:** [Tailwind CSS](https://tailwindcss.com/)
+- **Iconos:** [Lucide React](https://lucide.dev/)
+- **Base de Datos y Auth:** [Firebase](https://firebase.google.com/) (Firestore & Authentication)
+- **Lector QR:** [html5-qrcode](https://github.com/mebjas/html5-qrcode)
+
+---
+
+## 📦 Instalación y Configuración Local
+
+Si deseas clonar este proyecto y ejecutarlo en tu máquina local, sigue estos pasos:
+
+### 1. Clonar el repositorio
+```bash
+git clone https://github.com/Vielma-byte/Sistema-Con-QR-.git
+cd Sistema-Con-QR-
+```
+
+### 2. Instalar dependencias
+```bash
+npm install
+```
+
+### 3. Configurar variables de entorno
+Crea un archivo llamado `.env` en la raíz del proyecto y añade tus credenciales de Firebase. Puedes guiarte por el archivo `.env.example` (si existe) o usar el siguiente formato:
+
+```env
+VITE_FIREBASE_API_KEY=tu_api_key
+VITE_FIREBASE_AUTH_DOMAIN=tu_proyecto.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=tu_proyecto_id
+VITE_FIREBASE_STORAGE_BUCKET=tu_proyecto.firebasestorage.app
+VITE_FIREBASE_MESSAGING_SENDER_ID=tu_sender_id
+VITE_FIREBASE_APP_ID=tu_app_id
+```
+
+### 4. Ejecutar en modo desarrollo
+```bash
+npm run dev
+```
+La aplicación estará disponible en `http://localhost:5173`.
+
+---
+
+## 🌐 Despliegue
+
+Para generar la versión de producción y desplegar en Firebase Hosting:
+
+1. **Compilar el proyecto:**
+   ```bash
+   npm run build
+   ```
+2. **Desplegar:**
+   ```bash
+   firebase deploy
+   ```
+
+---
+
+## 📂 Estructura del Proyecto
+
+El proyecto sigue una arquitectura modular para facilitar su mantenimiento:
+- `src/config`: Inicialización de servicios (Firebase).
+- `src/components`: Componentes UI reutilizables.
+- `src/hooks`: Lógica de negocio y estado (Authentication, CRUD de alumnos, Logs).
+- `src/utils`: Funciones de utilidad y helpers.
+
+---
+
+## 📄 Licencia
+
+Este proyecto fue desarrollado con fines educativos para la carrera de Ingeniería en Sistemas Computacionales (ISC).
+
+---
+*Desarrollado con ❤️ para mejorar la gestión escolar.*
