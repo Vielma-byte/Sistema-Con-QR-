@@ -123,7 +123,7 @@ const StudentsView = ({
                                         ? 'bg-green-100 text-green-800'
                                         : 'bg-gray-100 text-gray-600'
                                         }`}>
-                                        {student.currentStatus === 'dentro' ? '🟢 EN INSTITUCIÓN' : '⚪ FUERA'}
+                                        {student.currentStatus === 'dentro' ? '🟢 EN LABORATORIO' : '⚪ FUERA'}
                                     </span>
                                 </td>
                                 <td className="p-4">
