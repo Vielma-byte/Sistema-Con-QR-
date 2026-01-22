@@ -21,7 +21,7 @@ let globalScannerInstance = null;      // Referencia única al motor de la cáma
  * @param {Function} onScan - Función padre ejecutada cuando se detecta un QR válido.
  * @param {Object} scanStatus - Objeto que contiene el resultado visual del último escaneo.
  */
-const ScannerView = ({ onScan, scanStatus }) => {
+const ScannerView = ({ onScan, scanStatus, onScanReset }) => {
     // --- ESTADOS LOCALES ---
     const [isScannerReady, setIsScannerReady] = useState(false); // Estado de inicialización de la cámara.
     const [cameraError, setCameraError] = useState(null);        // Almacena errores de permisos o hardware.
@@ -139,13 +139,15 @@ const ScannerView = ({ onScan, scanStatus }) => {
                             onScanRef.current(decodedText);
                         }
 
-                        // Reinicia el escáner automáticamente tras 4.5 segundos.
+                        // Reinicia el escáner automáticamente tras 2.5 segundos (más rápido).
                         setTimeout(() => {
                             if (globalScannerInstance && isMountedRef.current) {
                                 try {
                                     globalScannerInstance.resume();
                                     setIsProcessing(false);
                                     isGlobalProcessing = false;
+                                    // Limpiar notificación en el padre
+                                    if (onScanReset) onScanReset();
                                 } catch (err) {
                                     console.error("Error al reanudar escáner:", err);
                                     setIsProcessing(false);
@@ -154,7 +156,7 @@ const ScannerView = ({ onScan, scanStatus }) => {
                             } else {
                                 isGlobalProcessing = false;
                             }
-                        }, 4500);
+                        }, 2500);
                     }, 500);
                 },
                 () => { /* Ignorar errores de lectura irrelevantes */ }
@@ -187,6 +189,7 @@ const ScannerView = ({ onScan, scanStatus }) => {
         }
     };
 
+    // ... resto del componente ... (render)
     return (
         <div className="flex flex-col items-center justify-start min-h-[70vh] p-4 animate-fadeIn gap-6 w-full">
             <div className="bg-white p-6 rounded-2xl shadow-xl w-full max-w-lg border border-gray-100 relative overflow-hidden mx-auto">
@@ -195,7 +198,7 @@ const ScannerView = ({ onScan, scanStatus }) => {
                     <p className="text-gray-500 text-sm">Apunte la cámara al código QR del alumno</p>
                 </div>
 
-                {/* SELECTOR DE CÁMARA: Permite alternar entre frontal y trasera si hay varias */}
+                {/* SELECTOR DE CÁMARA */}
                 <div className="flex flex-col items-center gap-4 mb-4">
                     {cameras.length > 0 && (
                         <select
@@ -212,11 +215,10 @@ const ScannerView = ({ onScan, scanStatus }) => {
                     )}
                 </div>
 
-                {/* CONTENEDOR DE VIDEO: Aquí se proyecta la imagen de la cámara */}
+                {/* CONTENEDOR DE VIDEO */}
                 <div className="min-h-[300px] bg-black rounded-xl border-2 border-gray-800 flex flex-col items-center justify-center overflow-hidden relative">
                     <div id="reader" className="w-full h-full"></div>
 
-                    {/* ESTADO INICIAL: Cargando hardware */}
                     {!isScannerReady && !cameraError && (
                         <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-900 text-white z-10">
                             <Camera className="w-10 h-10 text-[#702427] animate-pulse mb-2" />
@@ -224,7 +226,6 @@ const ScannerView = ({ onScan, scanStatus }) => {
                         </div>
                     )}
 
-                    {/* OVERLAY DE PROCESAMIENTO: Aparece al capturar un código */}
                     {isProcessing && (
                         <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/50 backdrop-blur-sm text-white z-20">
                             <CheckCircle className="w-12 h-12 text-green-400 mb-2 animate-bounce" />
@@ -233,7 +234,6 @@ const ScannerView = ({ onScan, scanStatus }) => {
                         </div>
                     )}
 
-                    {/* MENSAJE DE ERROR: Problemas técnicos o de permisos */}
                     {cameraError && (
                         <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-900 text-white z-10 p-4 text-center">
                             <XCircle className="w-10 h-10 text-red-500 mb-2" />
@@ -248,7 +248,7 @@ const ScannerView = ({ onScan, scanStatus }) => {
                     )}
                 </div>
 
-                {/* RESUMEN DEL ESCANEO: Muestra nombre y estado del alumno reconocido */}
+                {/* RESUMEN DEL ESCANEO */}
                 {scanStatus && (
                     <div className={`mt-6 p-4 rounded-xl border-l-4 animate-bounce-in shadow-lg ${scanStatus.type === 'success' ? 'bg-green-50 border-green-500' : 'bg-red-50 border-red-500'}`}>
                         <div className="flex items-start">

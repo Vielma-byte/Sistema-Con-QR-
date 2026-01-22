@@ -9,8 +9,13 @@
 ## 🚀 Características Principales
 
 - **🔍 Escaneo en Tiempo Real:** Utiliza la cámara de cualquier dispositivo para escanear QRs con feedback visual y auditivo instantáneo.
-- **👥 Gestión de Alumnos (CRUD):** Registro, edición y eliminación de alumnos con generación automática de QRs únicos.
-- **📜 Historial de Movimientos:** Registro detallado de entradas y salidas sincronizado en tiempo real.
+- **👥 Gestión de Usuarios:** Control total de Alumnos y Maestros (CRUD) con roles diferenciados.
+- **📅 Horarios Dinámicos:** Asignación de materias y profesores a franjas horarias específicas.
+- **🔐 Control de Asistencia Inteligente:**
+    - Validación segura de entrada/salida basada en el horario actual.
+    - **Persistencia de Estado:** Seguimiento en tiempo real de quién está "Dentro" o "Fuera".
+    - **Auto-Checkout:** Cierre automático de asistencia al finalizar la clase para alumnos y maestros.
+- **📜 Historial de Movimientos:** Registro detallado de entradas, salidas y materias impartidas.
 - **📊 Reportes:** Exportación de logs a formato CSV compatible con Excel para un análisis posterior.
 - **📱 Responsivo:** Interfaz optimizada para computadoras, tablets y teléfonos móviles.
 - **🛡️ Seguridad:** Credenciales protegidas mediante variables de entorno y reglas de seguridad de Firestore.

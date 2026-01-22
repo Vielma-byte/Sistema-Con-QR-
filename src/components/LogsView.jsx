@@ -20,8 +20,10 @@ const LogsView = ({ logs, downloadReport }) => (
                 <thead className="bg-white sticky top-0 shadow-sm z-10">
                     <tr className="text-gray-500 font-medium text-sm border-b">
                         <th className="p-4 whitespace-nowrap">Hora</th>
-                        <th className="p-4 whitespace-nowrap">Alumno</th>
-                        <th className="p-4 whitespace-nowrap">Grado</th>
+                        <th className="p-4 whitespace-nowrap">Alumno/Maestro</th>
+                        <th className="p-4 whitespace-nowrap">Grado/Rol</th>
+                        <th className="p-4 whitespace-nowrap">Materia</th>
+                        <th className="p-4 whitespace-nowrap">Maestro</th>
                         <th className="p-4 whitespace-nowrap">Acción</th>
                     </tr>
                 </thead>
@@ -33,13 +35,15 @@ const LogsView = ({ logs, downloadReport }) => (
                             </td>
                             <td className="p-4 font-medium text-gray-900">{log.studentName}</td>
                             <td className="p-4 text-gray-600">{log.grade}</td>
+                            <td className="p-4 text-gray-800 font-medium">{log.subject || '-'}</td>
+                            <td className="p-4 text-gray-600 text-xs">{log.teacherName || '-'}</td>
                             <td className="p-4">
-                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium ${log.action === 'dentro'
+                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium ${log.action === 'dentro' || log.action.includes('Impartiendo')
                                     ? 'bg-green-50 text-green-700 border border-green-200'
                                     : 'bg-orange-50 text-orange-700 border border-orange-200'
                                     }`}>
-                                    {log.action === 'dentro' ? <LogIn className="w-3 h-3" /> : <LogOut className="w-3 h-3" />}
-                                    {log.action === 'dentro' ? 'ENTRADA' : 'SALIDA'}
+                                    {log.action === 'dentro' || log.action.includes('Impartiendo') ? <LogIn className="w-3 h-3" /> : <LogOut className="w-3 h-3" />}
+                                    {log.action === 'dentro' || (log.action && log.action.includes('Impartiendo')) ? 'ENTRADA' : 'SALIDA'}
                                 </span>
                             </td>
                         </tr>

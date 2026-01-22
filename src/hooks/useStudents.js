@@ -27,8 +27,8 @@ export const useStudents = (user, setErrorMessage, showNotification) => {
         // Carga de datos mock para pruebas locales.
         if (isDemoMode) {
             setStudents([
-                { id: '12345', name: 'Alunmo de Prueba 1', grade: '1° A', currentStatus: 'fuera' },
-                { id: '67890', name: 'Alunmo de Prueba 2', grade: '2° B', currentStatus: 'dentro' }
+                { id: '12345', name: 'Alumno de Prueba 1', grade: '1° A', currentStatus: 'fuera' },
+                { id: '67890', name: 'Alumno de Prueba 2', grade: '2° B', currentStatus: 'dentro' }
             ]);
             return;
         }

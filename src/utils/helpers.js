@@ -57,3 +57,31 @@ export const playBeep = (type = 'success') => {
         osc.stop(ctx.currentTime + 0.3);
     }
 };
+
+/**
+ * Descarga una imagen desde una URL (útil para QRs).
+ * @param {string} url - URL de la imagen.
+ * @param {string} filename - Nombre del archivo a guardar.
+ * @param {Function} showNotification - (Opcional) Función para mostrar notificaciones.
+ */
+export const downloadQR = async (url, filename, showNotification) => {
+    try {
+        const response = await fetch(url);
+        const blob = await response.blob();
+        const downloadUrl = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = downloadUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(downloadUrl);
+    } catch (error) {
+        console.error("Error al descargar QR:", error);
+        if (showNotification) {
+            showNotification("No se pudo descargar el código QR. Intente más tarde.", "error");
+        } else {
+            alert("Error técnico al descargar el archivo.");
+        }
+    }
+};

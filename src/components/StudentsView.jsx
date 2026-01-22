@@ -5,7 +5,8 @@
  */
 
 import React from 'react';
-import { Users, UserPlus, CheckCircle, Edit, Trash2 } from 'lucide-react';
+import { Users, UserPlus, CheckCircle, Edit, Trash2, QrCode } from 'lucide-react';
+import { downloadQR } from '../utils/helpers';
 
 /**
  * Componente Directorio de Alumnos
@@ -24,32 +25,6 @@ const StudentsView = ({
     showNotification    // Sistema de alertas Toast.
 }) => {
 
-    /**
-     * Descarga la imagen del código QR de forma local en el dispositivo.
-     * @param {string} url - URL de la API que genera el código QR.
-     * @param {string} filename - Nombre bajo el cual se guardará el archivo.
-     */
-    const downloadQR = async (url, filename) => {
-        try {
-            const response = await fetch(url);
-            const blob = await response.blob();
-            const downloadUrl = window.URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = downloadUrl;
-            link.download = filename;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            window.URL.revokeObjectURL(downloadUrl);
-        } catch (error) {
-            console.error("Error al descargar QR:", error);
-            if (showNotification) {
-                showNotification("No se pudo descargar el código QR. Intente más tarde.", "error");
-            } else {
-                alert("Error técnico al descargar el archivo.");
-            }
-        }
-    };
 
     return (
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
@@ -108,7 +83,7 @@ const StudentsView = ({
                             <th className="p-4 whitespace-nowrap">Nombre Completo</th>
                             <th className="p-4 whitespace-nowrap">Grado</th>
                             <th className="p-4 whitespace-nowrap">Estado Actual</th>
-                            <th className="p-4 whitespace-nowrap">Código QR / ID</th>
+                            <th className="p-4 whitespace-nowrap text-center">QR</th>
                             <th className="p-4 text-right whitespace-nowrap">Acciones</th>
                         </tr>
                     </thead>
@@ -119,29 +94,27 @@ const StudentsView = ({
                                 <td className="p-4 text-gray-600">{student.grade}</td>
                                 <td className="p-4">
                                     {/* Badge con color condicional: Verde para adentro, Gris para fuera */}
-                                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${student.currentStatus === 'dentro'
-                                        ? 'bg-green-100 text-green-800'
-                                        : 'bg-gray-100 text-gray-600'
+                                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${student.currentStatus === 'fuera'
+                                        ? 'bg-gray-100 text-gray-600'
+                                        : 'bg-green-100 text-green-800'
                                         }`}>
-                                        {student.currentStatus === 'dentro' ? '🟢 EN LABORATORIO' : '⚪ FUERA'}
+                                        {student.currentStatus === 'fuera' ? '⚪ FUERA' : `🟢 ${student.currentStatus}`}
                                     </span>
                                 </td>
-                                <td className="p-4">
-                                    <div className="flex items-center gap-2">
-                                        <code className="bg-gray-100 px-2 py-1 rounded text-xs select-all w-20 truncate border font-mono" title={student.id}>
-                                            {student.id}
-                                        </code>
-                                        {/* El QR se genera dinámicamente usando una API externa basada en el ID único del alumno */}
-                                        <img
-                                            src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${student.id}`}
-                                            alt="QR del alumno"
-                                            title="Ver / Descargar"
-                                            onMouseEnter={() => setHoveredQR(student.id)}
-                                            onMouseLeave={() => setHoveredQR(null)}
-                                            onClick={() => downloadQR(`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${student.id}`, `QR_${student.name.replace(/\s+/g, '_')}.png`)}
-                                            className="w-8 h-8 border rounded hover:shadow-lg transition-all scale-100 hover:scale-110 cursor-alias"
-                                        />
-                                    </div>
+                                <td className="p-4 text-center">
+                                    <button
+                                        onClick={() => {
+                                            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${student.id}`;
+                                            const filename = `QR_Alumno_${student.name.replace(/\s+/g, '_')}.png`;
+                                            downloadQR(qrUrl, filename, showNotification);
+                                        }}
+                                        onMouseEnter={() => setHoveredQR({ id: student.id, name: student.name, grade: student.grade, type: 'student' })}
+                                        onMouseLeave={() => setHoveredQR(null)}
+                                        className="text-gray-400 hover:text-[#702427] transition-colors"
+                                        title="Clic para descargar QR"
+                                    >
+                                        <QrCode className="w-5 h-5 mx-auto" />
+                                    </button>
                                 </td>
                                 <td className="p-4 text-right">
                                     <button onClick={() => startEdit(student)} className="text-[#702427] hover:text-[#5a1d20] mr-3 transition-colors p-1" title="Editar datos">
