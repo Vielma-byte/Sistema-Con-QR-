@@ -38,7 +38,7 @@ export const useAppLogic = () => {
     const { students, setStudents, saveStudent, deleteStudent } = useStudents(user, setErrorMessage, showNotification);
     const { teachers, saveTeacher, deleteTeacher } = useTeachers(user, setErrorMessage, showNotification);
     const { schedules, addScheduleSlot, deleteScheduleSlot, updateScheduleSlot, getCurrentActiveClass } = useSchedules(user, setErrorMessage, showNotification);
-    const { logs, setLogs, downloadReport } = useLogs(user, setErrorMessage);
+    const { logs, setLogs, downloadReport, updateLogComputerNumber, deleteLog, deleteLogsByPeriod, countLogsByPeriod } = useLogs(user, setErrorMessage);
 
     const [activeClass, setActiveClass] = useState(null);
 
@@ -370,7 +370,7 @@ export const useAppLogic = () => {
         students, saveStudent,
         teachers, saveTeacher, deleteTeacher,
         schedules, addScheduleSlot, deleteScheduleSlot,
-        logs, downloadReport,
+        logs, downloadReport, updateLogComputerNumber, deleteLog, deleteLogsByPeriod, countLogsByPeriod,
         activeClass,
         processCode,
         handleDeleteStudent,

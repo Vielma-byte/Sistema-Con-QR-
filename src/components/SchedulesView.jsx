@@ -160,7 +160,7 @@ export default function SchedulesView({ schedules, addScheduleSlot, deleteSchedu
                                 placeholder="Ej. Química Orgánica I"
                                 className="w-full mt-1 p-2 text-sm border border-gray-300 rounded-md"
                                 value={newSlot.subject}
-                                onChange={e => setNewSlot({ ...newSlot, subject: e.target.value })}
+                                onChange={e => setNewSlot({ ...newSlot, subject: e.target.value.toUpperCase() })}
                             />
                         </div>
                         <div className="col-span-1 md:col-span-3 lg:col-span-3">
@@ -171,7 +171,7 @@ export default function SchedulesView({ schedules, addScheduleSlot, deleteSchedu
                                 placeholder="Ej. 3° A"
                                 className="w-full mt-1 p-2 text-sm border border-gray-300 rounded-md"
                                 value={newSlot.group}
-                                onChange={e => setNewSlot({ ...newSlot, group: e.target.value })}
+                                onChange={e => setNewSlot({ ...newSlot, group: e.target.value.toUpperCase() })}
                             />
                         </div>
                     </div>

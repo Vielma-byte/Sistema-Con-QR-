@@ -53,10 +53,17 @@ export const useStudents = (user, setErrorMessage, showNotification) => {
     const saveStudent = async (currentStudent, isEditing, setIsEditing, setCurrentStudent) => {
         if (!currentStudent.name || !currentStudent.grade) return;
 
+        // SANITIZACIÓN: Convertir a MAYÚSCULAS
+        const studentToSave = {
+            ...currentStudent,
+            name: currentStudent.name.toUpperCase(),
+            grade: currentStudent.grade.toUpperCase()
+        };
+
         // Validación de negocio: No permitir nombres duplicados para evitar confusiones.
         const isDuplicate = students.some(s =>
-            s.name.toLowerCase() === currentStudent.name.toLowerCase() &&
-            s.id !== currentStudent.id
+            s.name.trim() === studentToSave.name.trim() &&
+            s.id !== studentToSave.id
         );
 
         if (isDuplicate) {
@@ -66,10 +73,10 @@ export const useStudents = (user, setErrorMessage, showNotification) => {
 
         // Simulación en modo Demo.
         if (isDemoMode) {
-            if (isEditing && currentStudent.id) {
-                setStudents(prev => prev.map(s => s.id === currentStudent.id ? { ...s, ...currentStudent } : s));
+            if (isEditing && studentToSave.id) {
+                setStudents(prev => prev.map(s => s.id === studentToSave.id ? { ...s, ...studentToSave } : s));
             } else {
-                setStudents(prev => [...prev, { ...currentStudent, id: `demo-${Date.now()}`, currentStatus: 'fuera' }]);
+                setStudents(prev => [...prev, { ...studentToSave, id: `demo-${Date.now()}`, currentStatus: 'fuera' }]);
             }
             showNotification('Operación exitosa (Modo Simulación)', 'success');
             setIsEditing(false);
@@ -78,17 +85,17 @@ export const useStudents = (user, setErrorMessage, showNotification) => {
         }
 
         try {
-            if (isEditing && currentStudent.id) {
+            if (isEditing && studentToSave.id) {
                 // ACTUALIZACIÓN
-                await updateDoc(doc(db, 'students', currentStudent.id), {
-                    name: currentStudent.name,
-                    grade: currentStudent.grade
+                await updateDoc(doc(db, 'students', studentToSave.id), {
+                    name: studentToSave.name,
+                    grade: studentToSave.grade
                 });
             } else {
                 // CREACIÓN: Se añade con estado 'fuera' por defecto.
                 await addDoc(collection(db, 'students'), {
-                    name: currentStudent.name,
-                    grade: currentStudent.grade,
+                    name: studentToSave.name,
+                    grade: studentToSave.grade,
                     currentStatus: 'fuera',
                     createdAt: serverTimestamp()
                 });

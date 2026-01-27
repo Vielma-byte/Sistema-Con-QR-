@@ -43,11 +43,18 @@ export const useTeachers = (user, setErrorMessage, showNotification) => {
     const saveTeacher = async (teacherData, isEditing, setIsEditing, setTeacherForm) => {
         if (!teacherData.name || !teacherData.specialty) return;
 
+        // SANITIZACIÓN: Convertir a MAYÚSCULAS
+        const teacherToSave = {
+            ...teacherData,
+            name: teacherData.name.toUpperCase(),
+            specialty: teacherData.specialty.toUpperCase()
+        };
+
         if (isDemoMode) {
-            if (isEditing && teacherData.id) {
-                setTeachers(prev => prev.map(t => t.id === teacherData.id ? { ...t, ...teacherData } : t));
+            if (isEditing && teacherToSave.id) {
+                setTeachers(prev => prev.map(t => t.id === teacherToSave.id ? { ...t, ...teacherToSave } : t));
             } else {
-                setTeachers(prev => [...prev, { ...teacherData, id: `demo-t-${Date.now()}`, createdAt: Date.now() }]);
+                setTeachers(prev => [...prev, { ...teacherToSave, id: `demo-t-${Date.now()}`, createdAt: Date.now() }]);
             }
             showNotification('Maestro guardado (Demo)', 'success');
             setIsEditing(false);
@@ -56,15 +63,15 @@ export const useTeachers = (user, setErrorMessage, showNotification) => {
         }
 
         try {
-            if (isEditing && teacherData.id) {
-                await updateDoc(doc(db, 'teachers', teacherData.id), {
-                    name: teacherData.name,
-                    specialty: teacherData.specialty
+            if (isEditing && teacherToSave.id) {
+                await updateDoc(doc(db, 'teachers', teacherToSave.id), {
+                    name: teacherToSave.name,
+                    specialty: teacherToSave.specialty
                 });
             } else {
                 await addDoc(collection(db, 'teachers'), {
-                    name: teacherData.name,
-                    specialty: teacherData.specialty,
+                    name: teacherToSave.name,
+                    specialty: teacherToSave.specialty,
                     createdAt: serverTimestamp()
                 });
             }

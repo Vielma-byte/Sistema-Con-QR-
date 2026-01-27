@@ -66,15 +66,22 @@ export const useSchedules = (user, setErrorMessage, showNotification) => {
             return;
         }
 
+        // SANITIZACIÓN
+        const slotToSave = {
+            ...slotData,
+            subject: slotData.subject.toUpperCase(),
+            group: slotData.group.toUpperCase()
+        };
+
         if (isDemoMode) {
-            setSchedules(prev => [...prev, { ...slotData, id: `demo-s-${Date.now()}` }]);
+            setSchedules(prev => [...prev, { ...slotToSave, id: `demo-s-${Date.now()}` }]);
             showNotification('Horario añadido (Demo).', 'success');
             return;
         }
 
         try {
             await addDoc(collection(db, 'schedules'), {
-                ...slotData,
+                ...slotToSave,
                 createdAt: serverTimestamp()
             });
             showNotification('Horario registrado correctamente.', 'success');
@@ -101,15 +108,21 @@ export const useSchedules = (user, setErrorMessage, showNotification) => {
     };
 
     const updateScheduleSlot = async (id, updatedData) => {
+        const dataToUpdate = {
+            ...updatedData,
+            subject: updatedData.subject ? updatedData.subject.toUpperCase() : undefined,
+            group: updatedData.group ? updatedData.group.toUpperCase() : undefined
+        };
+
         if (isDemoMode) {
-            setSchedules(prev => prev.map(s => s.id === id ? { ...s, ...updatedData } : s));
+            setSchedules(prev => prev.map(s => s.id === id ? { ...s, ...dataToUpdate } : s));
             showNotification('Horario actualizado (Demo).', 'success');
             return;
         }
 
         try {
             const docRef = doc(db, 'schedules', id);
-            await updateDoc(docRef, { ...updatedData, updatedAt: serverTimestamp() });
+            await updateDoc(docRef, { ...dataToUpdate, updatedAt: serverTimestamp() });
             showNotification('Horario actualizado correctamente.', 'success');
         } catch (err) {
             console.error(err);

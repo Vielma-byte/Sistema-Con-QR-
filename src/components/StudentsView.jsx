@@ -47,7 +47,7 @@ const StudentsView = ({
                         type="text"
                         placeholder="Nombre Completo"
                         value={currentStudent.name}
-                        onChange={e => setCurrentStudent({ ...currentStudent, name: e.target.value })}
+                        onChange={e => setCurrentStudent({ ...currentStudent, name: e.target.value.toUpperCase() })}
                         className="flex-1 px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#702427]/30 outline-none transition-all"
                         required
                     />
@@ -55,7 +55,7 @@ const StudentsView = ({
                         type="text"
                         placeholder="Grado/Grupo"
                         value={currentStudent.grade}
-                        onChange={e => setCurrentStudent({ ...currentStudent, grade: e.target.value })}
+                        onChange={e => setCurrentStudent({ ...currentStudent, grade: e.target.value.toUpperCase() })}
                         className="w-full md:w-48 px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#702427]/30 outline-none transition-all"
                         required
                     />

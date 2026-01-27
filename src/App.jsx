@@ -42,7 +42,11 @@ export default function App() {
     processCode,
     handleDeleteStudent,
     handleUpdateSchedule,
-    startEdit
+    startEdit,
+    updateLogComputerNumber,
+    deleteLog,
+    deleteLogsByPeriod,
+    countLogsByPeriod
   } = useAppLogic();
 
   if (!user) return <div className="flex items-center justify-center h-screen text-gray-400 font-medium animate-pulse">Conectando con AsistQR...</div>;
@@ -100,7 +104,14 @@ export default function App() {
               />
             )}
             {adminTab === 'logs' && (
-              <LogsView logs={logs} downloadReport={downloadReport} />
+              <LogsView
+                logs={logs}
+                downloadReport={downloadReport}
+                updateLogComputerNumber={updateLogComputerNumber}
+                deleteLog={deleteLog}
+                deleteLogsByPeriod={deleteLogsByPeriod}
+                countLogsByPeriod={countLogsByPeriod}
+              />
             )}
           </div>
         </div>

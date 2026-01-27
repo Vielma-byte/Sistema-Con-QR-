@@ -40,7 +40,7 @@ export default function TeachersView({ teachers, saveTeacher, deleteTeacher, set
                             required
                             placeholder="Ej. Ing. Juan Pérez"
                             value={currentTeacher.name}
-                            onChange={(e) => setCurrentTeacher({ ...currentTeacher, name: e.target.value })}
+                            onChange={(e) => setCurrentTeacher({ ...currentTeacher, name: e.target.value.toUpperCase() })}
                             className="w-full px-3 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#702427] focus:border-transparent text-sm"
                         />
                     </div>
@@ -51,7 +51,7 @@ export default function TeachersView({ teachers, saveTeacher, deleteTeacher, set
                             required
                             placeholder="Ej. Química Analítica"
                             value={currentTeacher.specialty}
-                            onChange={(e) => setCurrentTeacher({ ...currentTeacher, specialty: e.target.value })}
+                            onChange={(e) => setCurrentTeacher({ ...currentTeacher, specialty: e.target.value.toUpperCase() })}
                             className="w-full px-3 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#702427] focus:border-transparent text-sm"
                         />
                     </div>
